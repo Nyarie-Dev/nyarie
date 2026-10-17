@@ -5,8 +5,8 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 /// Uses file loaders to load all the data needed for map creation,
 @Slf4j
@@ -88,5 +88,43 @@ public class MapDataLoader {
         });
 
         return entries;
+    }
+
+
+    /// Loads the `init/map/regions.png` file (as defined in [InitFilePaths#REGIONS])
+    /// from the specified `basePath`.
+    ///
+    /// For example, if the `basePath` is set to `/nyarie`, then the path of the file will be:
+    /// ```text
+    /// /nyarie/init/map/regions.png
+    /// ```
+    /// ### PNG content
+    /// This file contains a *visual representation* of all existing regions, where each
+    /// region uses a unique RGB color value. Using this color, the region can be linked to
+    /// its data read from [#loadRegions(Path)].
+    ///
+    /// @param basePath The directory in which the `init/map/regions.png` file will be searched
+    /// @return An [Optional] containing [RegionsPngDto]. Empty [Optional] if the file was not found.
+    public Optional<RegionsPngDto> loadRegionsImage(Path basePath) {
+        log.trace("Entered loadRegionsImage method with basePath: {}", basePath);
+
+        val regionImagePath = InitFilePaths.REGIONS_PNG;
+        val path = basePath.resolve(regionImagePath.getPath());
+        log.debug("Loading region image from file: {}", path);
+
+        log.trace("Calling FileLoader");
+        val imageOptional = fileLoader.pngFromFileSystem(basePath);
+        log.trace("Wrapping image in DTO");
+        val imageDtoOptional = imageOptional.map(RegionsPngDto::new);
+
+        if(imageDtoOptional.isEmpty())
+            log.trace("Region PNG could not be loaded - returning empty Optional");
+        else {
+            val image = imageDtoOptional.get().png();
+            log.debug("Successfully loaded region PNG");
+            log.debug("Image dimensions are: {}x{}", image.getWidth(), image.getHeight());
+        }
+
+        return imageDtoOptional;
     }
 }
