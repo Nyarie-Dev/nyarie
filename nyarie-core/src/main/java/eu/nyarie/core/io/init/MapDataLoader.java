@@ -10,11 +10,11 @@ import java.util.Optional;
 
 /// Uses file loaders to load all the data needed for map creation,
 @Slf4j
-public class MapDataLoader {
+class MapDataLoader {
 
     private final FileLoader fileLoader;
 
-    public MapDataLoader(FileLoader fileLoader) {
+    MapDataLoader(FileLoader fileLoader) {
         this.fileLoader = fileLoader;
     }
 
@@ -35,7 +35,7 @@ public class MapDataLoader {
     ///
     /// @param basePath The directory in which the `init/map/terrain-type.csv` file will be searched
     /// @return A [List] containing the Terrain Types. Empty [List] if the file was not found or empty.
-    public List<TerrainTypeCsvDto> loadTerrainTypes(Path basePath) {
+    List<TerrainTypeCsvDto> loadTerrainTypes(Path basePath) {
         log.trace("Entered loadTerrainTypes method with basePath: {}", basePath);
 
         val terrainTypeInitPath = InitFilePaths.TERRAIN_TYPES;
@@ -72,7 +72,7 @@ public class MapDataLoader {
     ///
     /// @param basePath The directory in which the `init/map/regions.csv` file will be searched
     /// @return A [List] containing the Region definitions. Empty [List] if the file was not found or empty.
-    public List<RegionsCsvDto> loadRegions(Path basePath) {
+    List<RegionsCsvDto> loadRegions(Path basePath) {
         log.trace("Entered loadRegions method with basePath: {}", basePath);
 
         val regionTypePath = InitFilePaths.REGIONS;
@@ -105,7 +105,7 @@ public class MapDataLoader {
     ///
     /// @param basePath The directory in which the `init/map/regions.png` file will be searched
     /// @return An [Optional] containing [RegionsPngDto]. Empty [Optional] if the file was not found.
-    public Optional<RegionsPngDto> loadRegionsImage(Path basePath) {
+    Optional<RegionsPngDto> loadRegionsImage(Path basePath) {
         log.trace("Entered loadRegionsImage method with basePath: {}", basePath);
 
         val regionImagePath = InitFilePaths.REGIONS_PNG;

@@ -17,7 +17,7 @@ class InitFilePaths {
     ///
     /// The subpaths are all the statically defined Paths of the [InitFilePaths] class except for [ROOT][#ROOT].
     /// @return An unmodifiable [Set] containing all the subpaths of the asset path
-    public static Set<FilePath<?>> getSubpaths() {
+    static Set<FilePath<?>> getSubpaths() {
         return Set.of(
                 TERRAIN_TYPES,
                 REGIONS

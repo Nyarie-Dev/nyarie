@@ -6,7 +6,7 @@ import eu.nyarie.core.io.FileDto;
 
 /// A single terrain type entry in the `terrain-types.csv`. Gets its data written
 /// to the final `map.json` file after map initialization is done.
-public record RegionsCsvDto(
+record RegionsCsvDto(
         @JsonProperty(value = "id", required = true) Integer id,
         @JsonProperty(value = "red", required = true) Integer red,
         @JsonProperty(value = "green", required = true) Integer green,
@@ -15,7 +15,7 @@ public record RegionsCsvDto(
         @JsonProperty(value = "terrainTypeId", required = true) Integer terrainTypeId
 ) implements FileDto {
 
-    public static CsvSchema getSchema() {
+    static CsvSchema getSchema() {
         return CsvSchema.builder()
                 .addNumberColumn("id")
                 .addNumberColumn("red")

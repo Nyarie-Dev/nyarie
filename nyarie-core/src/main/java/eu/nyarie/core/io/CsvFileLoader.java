@@ -20,9 +20,9 @@ import java.util.function.Supplier;
 
 /// Loads a CSV file and maps it to the desired object
 @Slf4j
-public class CsvFileLoader {
+class CsvFileLoader {
 
-    public <T> List<T> readFile(Path path, Class<T> mapToClass, CsvSchema schema, Supplier<InputStream> inputStreamSupplier) {
+    <T> List<T> readFile(Path path, Class<T> mapToClass, CsvSchema schema, Supplier<InputStream> inputStreamSupplier) {
         try(val inputStream = inputStreamSupplier.get() ) {
             if (inputStream == null) {
                 log.debug("CSV file '{}' was not found, returning empty optional", path);

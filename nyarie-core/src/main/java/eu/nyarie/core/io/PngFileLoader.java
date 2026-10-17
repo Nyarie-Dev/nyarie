@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 
 /// Loads a PNG file
 @Slf4j
-public class PngFileLoader {
+class PngFileLoader {
 
 
     /// Loads a PNG image file by creating an [InputStream] from the
@@ -23,7 +23,7 @@ public class PngFileLoader {
     /// @param inputStreamSupplier [Supplier] that gets executed to create the [InputStream] to the PNG file.
     /// @return A [BufferedImage] containing PNG data.
     /// @throws FileLoadingException When encountering an error while reading PNG file.
-    public BufferedImage readFile(Path path, Supplier<InputStream> inputStreamSupplier) {
+    BufferedImage readFile(Path path, Supplier<InputStream> inputStreamSupplier) {
         log.debug("Loading PNG: {}", path);
         try(val inputStream = inputStreamSupplier.get()) {
             log.trace("Loading file into BufferedImage");

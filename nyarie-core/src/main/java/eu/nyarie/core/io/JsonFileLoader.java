@@ -19,9 +19,9 @@ import java.util.function.Supplier;
 
 /// Loads a JSON file and maps it to the desired object
 @Slf4j
-public class JsonFileLoader {
+class JsonFileLoader {
 
-    public <T> Optional<T> readFile(Path path, Class<T> mapToClass, Supplier<InputStream> inputStreamSupplier) {
+    <T> Optional<T> readFile(Path path, Class<T> mapToClass, Supplier<InputStream> inputStreamSupplier) {
         try(val inputStream = inputStreamSupplier.get()) {
             if (inputStream == null) {
                 log.debug("Asset file '{}' was not found, returning empty optional", path);
