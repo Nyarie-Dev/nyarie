@@ -4,6 +4,7 @@ import eu.nyarie.core.domain.constant.map.Region;
 import eu.nyarie.core.domain.constant.map.TerrainType;
 import eu.nyarie.core.io.FileLoader;
 import eu.nyarie.core.io.installation.InstallationDirectory;
+import eu.nyarie.core.io.mod.ModDirectory;
 import eu.nyarie.core.util.DurationUtils;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
@@ -28,7 +29,7 @@ public class GameAssets {
 
     /// Loads all the game's assets into memory, merges them, and returns the
     /// [GameAssets] instance containing the assets.
-    public static GameAssets load(InstallationDirectory installationDirectory, Set<AssetLoader.ModDirectory> modDirectories) {
+    public static GameAssets load(InstallationDirectory installationDirectory, Set<ModDirectory> modDirectories) {
         log.info("Starting loading process of game's assets");
         val nowInstant = Instant.now();
         val now = System.nanoTime();

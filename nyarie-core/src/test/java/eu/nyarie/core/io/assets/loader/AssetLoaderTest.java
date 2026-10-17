@@ -1,6 +1,7 @@
 package eu.nyarie.core.io.assets.loader;
 
 import eu.nyarie.core.io.installation.InstallationDirectory;
+import eu.nyarie.core.io.mod.ModDirectory;
 import eu.nyarie.core.util.abstraction.AbstractIoTest;
 import lombok.val;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,9 +19,9 @@ class AssetLoaderTest extends AbstractIoTest {
 
     private final AssetDirectoryLoader mockAssetDirectoryLoader = Mockito.mock(AssetDirectoryLoader.class);
     private final InstallationDirectory mockInstallationDirectory = Mockito.mock(InstallationDirectory.class);
-    private final AssetLoader.ModDirectory mockModDirectory1 = Mockito.mock(AssetLoader.ModDirectory.class);
-    private final AssetLoader.ModDirectory mockModDirectory2 = Mockito.mock(AssetLoader.ModDirectory.class);
-    private final Set<AssetLoader.ModDirectory> mockModDirectories = Set.of(mockModDirectory1, mockModDirectory2);
+    private final ModDirectory mockModDirectory1 = Mockito.mock(ModDirectory.class);
+    private final ModDirectory mockModDirectory2 = Mockito.mock(ModDirectory.class);
+    private final Set<ModDirectory> mockModDirectories = Set.of(mockModDirectory1, mockModDirectory2);
 
     private final AssetLoader assetLoader = new AssetLoader(mockAssetDirectoryLoader, mockInstallationDirectory, mockModDirectories);
 
@@ -40,7 +41,7 @@ class AssetLoaderTest extends AbstractIoTest {
                     .thenReturn(mockLoadedInstallationDirectory);
 
             int index = 0;
-            for (AssetLoader.ModDirectory directory : mockModDirectories) {
+            for (ModDirectory directory : mockModDirectories) {
                 Mockito.when(directory.getRootDirectory()).thenReturn(Path.of("mod" + index));
                 val mockLoadedDirectory = Mockito.mock(LoadedAssetDirectory.class);
                 mockLoadedModDirectories.add(index, mockLoadedDirectory);

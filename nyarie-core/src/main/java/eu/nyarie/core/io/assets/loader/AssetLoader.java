@@ -1,11 +1,11 @@
 package eu.nyarie.core.io.assets.loader;
 
 import eu.nyarie.core.io.installation.InstallationDirectory;
+import eu.nyarie.core.io.mod.ModDirectory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
-import java.nio.file.Path;
 import java.util.Set;
 
 /// Class responsible for loading all assets (installation and mods) and returning
@@ -43,15 +43,4 @@ class AssetLoader {
         modDirectories.forEach(modDir -> log.trace("|-- {}", modDir.getRootDirectory()));
     }
 
-    //TODO create actual classes for these
-    
-    class ModDirectory {
-        public String getName() {return "Mod";}
-        public Path getRootDirectory() {return null;}
-
-        @Override
-        public String toString() {
-            return getName();
-        }
-    }
 }
