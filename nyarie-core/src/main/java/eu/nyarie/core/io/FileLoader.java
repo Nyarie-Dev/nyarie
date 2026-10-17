@@ -47,7 +47,7 @@ public class FileLoader {
     /// @return [Optional] containing the data mapped to class [T], or [Optional#empty()] if the file does not exist.
     public <T extends FileDto> Optional<T> jsonFromFileSystem(Path parentDir, FilePath<T> filePath) {
         val path = parentDir.resolve(filePath.getPath());
-        log.debug("Loading JSON file for class '{}': {}", filePath.getDtoClass().getSimpleName(), path);
+        log.trace("Loading JSON file for class '{}': {}", filePath.getDtoClass().getSimpleName(), path);
 
         if(Files.notExists(path)) {
             log.debug("File '{}' was not found, returning empty optional", path);
@@ -103,7 +103,7 @@ public class FileLoader {
     /// @return [List] containing the loaded [FileDto], or empty [List] if the file does not exist.
     public <T extends FileDto> List<T> csvFromFileSystem(Path parentDir, FilePath<T> filePath, CsvSchema csvSchema) {
         val path = parentDir.resolve(filePath.getPath());
-        log.debug("Loading CSV file for class '{}': {}", filePath.getDtoClass().getSimpleName(), path);
+        log.trace("Loading CSV file for class '{}': {}", filePath.getDtoClass().getSimpleName(), path);
 
         if(Files.notExists(path)) {
             log.debug("CSV file '{}' was not found, returning empty list", path);
@@ -152,7 +152,7 @@ public class FileLoader {
     /// @return An [Optional] containing the [BufferedImage] that holds the PNG image. [Optional#empty()] if the image
     /// was not found.
     public Optional<BufferedImage> pngFromFileSystem(Path path) {
-        log.debug("Loading PNG file: {}", path);
+        log.trace("Loading PNG file: {}", path);
 
         if(Files.notExists(path)) {
             log.debug("PNG file '{}' was not found, returning empty Optional", path);
