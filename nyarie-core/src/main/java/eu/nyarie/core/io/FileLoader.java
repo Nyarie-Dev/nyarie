@@ -4,6 +4,7 @@ import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -143,6 +144,22 @@ public class FileLoader {
         log.debug("Loading CSV file for class '{}' from classpath resource: {}", filePath.getDtoClass().getSimpleName(), path);
 
         return csvFileLoader.readFile(path, filePath.getDtoClass(), csvSchema, () -> this.getClass().getClassLoader().getResourceAsStream(filePath.getPath().toString()));
+    }
+
+    /// Loads a PNG file from the file system and returns it as a [BufferedImage].
+    ///
+    /// @param path The path to the PNG file.
+    /// @return An [Optional] containing the [BufferedImage] that holds the PNG image. [Optional#empty()] if the image
+    /// was not found.
+    public Optional<BufferedImage> pngFromFileSystem(Path path) {
+        log.debug("Loading PNG file: {}", path);
+
+        if(Files.notExists(path)) {
+            log.debug("PNG file '{}' was not found, returning empty Optional", path);
+            return Optional.empty();
+        }
+
+        return Optional.of(pngFileLoader.readFile(path, defaultInputStreamSupplier(path)));
     }
 
     private Supplier<InputStream> defaultInputStreamSupplier(Path path) {
