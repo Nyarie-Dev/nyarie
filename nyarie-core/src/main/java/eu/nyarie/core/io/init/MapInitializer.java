@@ -1,5 +1,6 @@
 package eu.nyarie.core.io.init;
 
+import eu.nyarie.core.io.FileLoader;
 import eu.nyarie.core.io.installation.InstallationDirectory;
 import eu.nyarie.core.io.mod.ModDirectory;
 
@@ -57,9 +58,16 @@ public class MapInitializer {
 
     private final InstallationDirectory installationDirectory;
     private final List<ModDirectory> modDirectories;
+    private final MapDataLoader mapDataLoader;
 
-    public MapInitializer(InstallationDirectory installationDirectory, List<ModDirectory> modDirectories) {
+    public MapInitializer(InstallationDirectory installationDirectory, List<ModDirectory> modDirectories, FileLoader fileLoader) {
+        this(installationDirectory, modDirectories, new MapDataLoader(fileLoader));
+    }
+
+
+    MapInitializer(InstallationDirectory installationDirectory, List<ModDirectory> modDirectories, MapDataLoader mapDataLoader) {
         this.installationDirectory = installationDirectory;
         this.modDirectories = List.copyOf(modDirectories);
+        this.mapDataLoader = mapDataLoader;
     }
 }
