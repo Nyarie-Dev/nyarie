@@ -3,8 +3,13 @@ package eu.nyarie.core.io.init;
 import eu.nyarie.core.io.FileLoader;
 import eu.nyarie.core.io.installation.InstallationDirectory;
 import eu.nyarie.core.io.mod.ModDirectory;
+import lombok.extern.slf4j.Slf4j;
+import lombok.val;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
 /// Class responsible for initializing the game map.
 ///
@@ -54,6 +59,7 @@ import java.util.List;
 ///
 /// This file serves as a cache for engine restarts, so the entire map initialization process
 /// can be skipped.
+@Slf4j
 public class MapInitializer {
 
     private final InstallationDirectory installationDirectory;
@@ -77,6 +83,52 @@ public class MapInitializer {
     /// loaded in the workflow described in the docs of [MapInitializer].
     /// @see MapInitializer
     public void load() {
+        log.debug("Starting to load the map...");
 
+    }
+
+    /// Returns the directory from which the map should be initialized from.
+    ///
+    /// This directory is the *last* directory in the load order that has
+    /// *all* required map files present.
+    private Optional<Path> determineDirectory() {
+        log.trace("Determining which directory to load from");
+
+        val installationInitDir = installationDirectory.getRootDirectory();
+
+        // Start with install dir, if it has all required files
+        var chosenDirectory = hasAllMapFiles(installationInitDir) ? Optional.of(installationInitDir)
+                                                                  : Optional.<Path>empty();
+
+        log.trace("Checking mod directories for eligibility as chosen map directory");
+        for(val modDir : modDirectories) {
+            log.trace("Checking mod directory: {}", modDir.getName());
+            if(hasAllMapFiles(modDir.getRootDirectory()))
+                chosenDirectory = Optional.of(modDir.getRootDirectory());
+        }
+
+        return chosenDirectory;
+    }
+
+    /// Checks if all the required files are present for this specific path.
+    /// @param basePath The [Path] to check
+    /// @return `true` if the [Path] contains all files, `false` if not.
+    private boolean hasAllMapFiles(Path basePath) {
+        log.trace("Checking if path has all map files: {}", basePath);
+        val allFilePaths = InitFilePaths.getSubpaths();
+
+        for(val mapFile : allFilePaths) {
+            val filePath = basePath.resolve(mapFile.getPath());
+            if(Files.exists(filePath))
+                log.trace("Found file: {}", filePath);
+            else {
+                log.trace("Could not find file: {}", filePath);
+                log.trace("Marking path as invalid for map initialization: {}", basePath);
+                return false;
+            }
+        }
+
+        log.trace("Marking path as valid for map initialization: {}", basePath);
+        return true;
     }
 }
