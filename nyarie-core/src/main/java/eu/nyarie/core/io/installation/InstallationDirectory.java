@@ -89,4 +89,13 @@ public class InstallationDirectory {
     public Path getAssetsDirectory() {
         return InstallationPaths.ASSETS;
     }
+
+    /// Gets the [Path] of the `/init` directory inside the installation directory.
+    ///
+    /// This is equal to the [init path][InstallationPaths#INIT] appended to the [installation directory path][#getRootDirectory()]
+    /// @return The [Path] of the `/init` directory inside the installation directory.
+    public Path getInitDirectory() {
+        return InstallationPaths.INIT;
+    }
+
 }

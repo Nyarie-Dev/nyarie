@@ -15,7 +15,8 @@ import java.util.Set;
 class InstallationPaths {
     static final Path ROOT = new InstallationPathResolver().determineInstallationDirectoryPath();
     static final Path ASSETS = ROOT.resolve("assets");
-    
+    static final Path INIT = ROOT.resolve("init");
+
     /// Gets all the subpaths of the installation path as an [unmodifiable Set][java.util.Collections#unmodifiableSet(Set)].
     /// 
     /// The subpaths are all the statically defined Paths of the [InstallationPaths] class with the exception of [ROOT][#ROOT].
