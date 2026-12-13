@@ -24,4 +24,9 @@ public class FilePath<T extends FileDto> {
     public Path getPath() {
         return path;
     }
+
+    @Override
+    public String toString() {
+        return path.toString();
+    }
 }
