@@ -1,6 +1,8 @@
 package eu.nyarie.core.io.init;
 
+import eu.luktronic.logblock.LogBlock;
 import eu.nyarie.core.io.FileLoader;
+import eu.nyarie.core.io.exception.FileNotFoundException;
 import eu.nyarie.core.io.installation.InstallationDirectory;
 import eu.nyarie.core.io.mod.ModDirectory;
 import lombok.extern.slf4j.Slf4j;
@@ -85,6 +87,18 @@ public class MapInitializer {
     public void load() {
         log.debug("Starting to load the map...");
 
+        val chosenDirectory = determineDirectory().orElseGet(() -> {
+            val logBlock = LogBlock.withLogger(log);
+            logBlock.error("""
+                    ERROR WHILE INITIALIZING MAP:
+                    
+                    No installation/mod directory with all required files found.
+                    
+                    Please make sure all these files are present:
+                    {}
+                    """, InitFilePaths.getSubpaths().toString());
+            throw FileNotFoundException.noMapDirectoryFound();
+        });
     }
 
     /// Returns the directory from which the map should be initialized from.
