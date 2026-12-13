@@ -70,4 +70,13 @@ public class MapInitializer {
         this.modDirectories = List.copyOf(modDirectories);
         this.mapDataLoader = mapDataLoader;
     }
+
+    /// Looks for a `/assets/map/map.json` file and tries to load its data.
+    ///
+    /// If no such file was found yet, the `terrain-types.csv`, `regions.csv`, and `regions.png` (in this order) are
+    /// loaded in the workflow described in the docs of [MapInitializer].
+    /// @see MapInitializer
+    public void load() {
+
+    }
 }
