@@ -99,6 +99,12 @@ public class MapInitializer {
                     """, InitFilePaths.getSubpaths().toString());
             throw FileNotFoundException.noMapDirectoryFound();
         });
+
+        log.debug("Loading map data from directory: {}", chosenDirectory);
+
+        val terrainTypes = mapDataLoader.loadTerrainTypes(chosenDirectory);
+        val regions = mapDataLoader.loadRegions(chosenDirectory);
+        val regionsImage = mapDataLoader.loadRegionsImage(chosenDirectory);
     }
 
     /// Returns the directory from which the map should be initialized from.
