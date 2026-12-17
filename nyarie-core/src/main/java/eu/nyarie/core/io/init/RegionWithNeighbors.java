@@ -7,11 +7,17 @@ import java.util.Set;
 /// using the `regions.png` file.
 record RegionWithNeighbors(
         Integer id,
-        Integer red,
-        Integer green,
-        Integer blue,
         String name,
         Integer terrainTypeId,
         Set<Integer> neighbors
 ) {
+
+    RegionWithNeighbors(RegionsCsvDto regionsCsvDto, Set<Integer> neighbors) {
+        this(
+                regionsCsvDto.id(),
+                regionsCsvDto.name(),
+                regionsCsvDto.terrainTypeId(),
+                neighbors
+        );
+    }
 }
